@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Planner Financeiro - Controle seus gastos, receitas e planeje seu futuro financeiro.">
+  <title>Planner Financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)" />
+          <path d="M10 22V14M16 22V10M22 22V16" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#6C63FF" />
+              <stop offset="1" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Planner do PH</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <button class="nav-btn active" data-tab="home" id="nav-home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>Home</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-tab="wallet" id="nav-wallet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+            <path d="M18 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+          </svg>
+          <span>Minha Carteira</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-tab="calendar" id="nav-calendar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Calendário</span>
+        </button>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="current-month-label" id="currentMonthLabel"></div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle" id="menuToggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">Visão Geral</h1>
+      </div>
+      <div class="top-bar-right">
+        <!-- Month selector -->
+        <div class="month-selector">
+          <button class="month-nav-btn" id="prevMonth">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span class="month-display" id="monthDisplay"></span>
+          <button class="month-nav-btn" id="nextMonth">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+        <button class="btn-add" id="btnAddExpense" title="Adicionar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ HOME TAB ============ -->
+    <section class="tab-content active" id="tab-home">
+      <!-- Today Banner -->
+      <div class="today-banner" id="todayBanner">
+        <div class="today-date">
+          <span class="today-label">Hoje</span>
+          <span class="today-full" id="todayFull"></span>
+        </div>
+        <div class="today-dot"></div>
+      </div>
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <div class="summary-card card-income">
+          <div class="card-icon income-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+          </div>
+          <div class="card-info">
+            <span class="card-label">Entradas</span>
+            <div class="card-value-row">
+              <span class="card-value" id="totalIncome">R$ 0,00</span>
+              <button class="edit-btn" data-edit="income" title="Editar entradas">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="summary-card card-fixed">
+          <div class="card-icon fixed-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div class="card-info">
+            <span class="card-label">Gastos Fixos</span>
+            <div class="card-value-row">
+              <span class="card-value" id="totalFixed">R$ 0,00</span>
+              <button class="edit-btn" data-edit="fixed" title="Editar gastos fixos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="summary-card card-other">
+          <div class="card-icon other-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+          </div>
+          <div class="card-info">
+            <span class="card-label">Outros Gastos</span>
+            <div class="card-value-row">
+              <span class="card-value" id="totalOther">R$ 0,00</span>
+              <button class="edit-btn" data-edit="other" title="Editar outros gastos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="summary-card card-balance">
+          <div class="card-icon balance-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <div class="card-info">
+            <span class="card-label">Saldo Atual</span>
+            <div class="card-value-row">
+              <span class="card-value" id="totalBalance">R$ 0,00</span>
+            </div>
+            <span class="card-sub" id="carryOverLabel"></span>
+            <span class="card-sub" id="totalExpensesLabel">Total despesas: R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Launches -->
+      <div class="future-section" id="futureSection" style="display:none;">
+        <h2>📅 Lançamentos Futuros</h2>
+        <div class="future-list" id="futureList"></div>
+      </div>
+
+      <!-- Chart Section -->
+      <div class="chart-section">
+        <div class="chart-header">
+          <h2>Distribuição Financeira</h2>
+          <div class="chart-type-selector">
+            <button class="chart-btn active" data-chart="pie" title="Pizza">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+              </svg>
+            </button>
+            <button class="chart-btn" data-chart="bar" title="Barras">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="12" width="4" height="9" rx="1" />
+                <rect x="10" y="7" width="4" height="14" rx="1" />
+                <rect x="17" y="3" width="4" height="18" rx="1" />
+              </svg>
+            </button>
+            <button class="chart-btn" data-chart="column" title="Colunas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="4" height="16" rx="1" />
+                <rect x="10" y="8" width="4" height="12" rx="1" />
+                <rect x="16" y="2" width="4" height="18" rx="1" />
+              </svg>
+            </button>
+            <button class="chart-btn" data-chart="line" title="Linhas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 8 13 13 8 8 2 14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="recent-section">
+        <h2>Transações Recentes</h2>
+        <div class="transactions-list" id="recentTransactions">
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <p>Nenhuma transação registrada</p>
+            <span>Clique no botão <strong>+</strong> para começar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALLET TAB ============ -->
+    <section class="tab-content" id="tab-wallet">
+      <div class="wallet-header">
+        <h2>Minha Carteira</h2>
+        <p class="wallet-subtitle">Gerencie todas as suas entradas e despesas</p>
+      </div>
+
+      <!-- Wallet Filter -->
+      <div class="wallet-filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="income">Entradas</button>
+        <button class="filter-btn" data-filter="fixed_income">Entradas Fixas</button>
+        <button class="filter-btn" data-filter="fixed">Gastos Fixos</button>
+        <button class="filter-btn" data-filter="expense">Outros Gastos</button>
+        <button class="filter-btn" data-filter="planned">Planejados</button>
+      </div>
+
+      <!-- Wallet List -->
+      <div class="wallet-list" id="walletList">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+            <path d="M18 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+          </svg>
+          <p>Sua carteira está vazia</p>
+          <span>Adicione entradas e despesas para começar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALENDAR TAB ============ -->
+    <section class="tab-content" id="tab-calendar">
+      <div class="calendar-yearly-wrapper">
+        <!-- Year Tabs -->
+        <div class="year-tabs">
+          <button class="year-tab-btn active" data-year="2026">2026</button>
+          <button class="year-tab-btn" data-year="2027">2027</button>
+          <button class="year-tab-btn" data-year="2028">2028</button>
+        </div>
+        <div class="calendar-year-layout">
+          <!-- 12 Months Grid -->
+          <div class="months-grid" id="monthsGrid"></div>
+          <!-- Day Detail Panel -->
+          <div class="day-detail-panel" id="dayDetailPanel">
+            <div class="day-detail-header">
+              <h3 id="selectedDayTitle">Selecione um dia</h3>
+            </div>
+            <div class="day-detail-content" id="dayDetailContent">
+              <div class="empty-state small">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <p>Clique em um dia para ver os detalhes</p>
+              </div>
+            </div>
+            <div class="day-detail-summary" id="dayDetailSummary" style="display:none;">
+              <div class="day-summary-row income-row">
+                <span>Entradas</span>
+                <span id="daySummaryIncome">R$ 0,00</span>
+              </div>
+              <div class="day-summary-row expense-row">
+                <span>Saídas</span>
+                <span id="daySummaryExpense">R$ 0,00</span>
+              </div>
+              <div class="day-summary-row balance-row">
+                <span>Saldo do dia</span>
+                <span id="daySummaryBalance">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ADD MODAL ============ -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Adicionar</h2>
+        <button class="modal-close" id="modalClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Type Selector -->
+        <div class="type-selector">
+          <button class="type-btn active" data-type="income" id="typeIncome">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+            <span>Entrada</span>
+          </button>
+          <button class="type-btn" data-type="fixed_income" id="typeFixedIncome">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>Entrada Fixa</span>
+          </button>
+          <button class="type-btn" data-type="expense" id="typeExpense">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <polyline points="19 12 12 19 5 12" />
+            </svg>
+            <span>Saída</span>
+          </button>
+          <button class="type-btn" data-type="fixed" id="typeFixed">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Gasto Fixo</span>
+          </button>
+          <button class="type-btn" data-type="planned" id="typePlanned">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Planejado</span>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="addForm">
+          <div class="form-group">
+            <label for="inputDescription">Descrição</label>
+            <input type="text" id="inputDescription" placeholder="Ex: Salário, Aluguel, Mercado..." required>
+          </div>
+          <div class="form-group">
+            <label for="inputValue">Valor (R$)</label>
+            <input type="number" id="inputValue" placeholder="0,00" step="0.01" min="0.01" required>
+          </div>
+          <div class="form-group" id="categoryGroup" style="display:none;">
+            <label for="inputCategory">Categoria</label>
+            <select id="inputCategory">
+              <option value="">Selecione uma categoria</option>
+              <option value="alimentacao">🍽️ Alimentação</option>
+              <option value="moradia">🏠 Moradia</option>
+              <option value="investimento">📈 Investimento</option>
+              <option value="cofre">🔒 Cofre</option>
+              <option value="educacao">📚 Educação</option>
+              <option value="streamings">📺 Streamings</option>
+              <option value="assinaturas">📝 Assinaturas</option>
+              <option value="banco">🏦 Banco</option>
+              <option value="lazer">🎮 Lazer</option>
+              <option value="locomocao">🚗 Locomoção</option>
+              <option value="vestimentas">👕 Vestimentas</option>
+              <option value="equipamentos">🖥️ Equipamentos</option>
+              <option value="emprestimo">💳 Empréstimo</option>
+              <option value="pessoal">👤 Pessoal</option>
+            </select>
+          </div>
+          <div class="form-group" id="dateGroup" style="display:none;">
+            <label for="inputDate">Data planejada</label>
+            <input type="date" id="inputDate">
+          </div>
+          <div class="form-group" id="recurringDayGroup" style="display:none;">
+            <label for="inputRecurringDay">Dia do mês (recorrente)</label>
+            <div class="recurring-day-input">
+              <input type="number" id="inputRecurringDay" min="1" max="31" placeholder="1-31">
+              <span class="recurring-hint">Todo mês neste dia</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inputNote">Anotação (opcional)</label>
+            <textarea id="inputNote" rows="3" placeholder="Adicione uma observação..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="btnSubmit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Salvar
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EDIT MODAL ============ -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Editar Transação</h2>
+        <button class="modal-close" id="editModalClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm">
+          <input type="hidden" id="editId">
+          <div class="form-group">
+            <label for="editDescription">Descrição</label>
+            <input type="text" id="editDescription" required>
+          </div>
+          <div class="form-group">
+            <label for="editValue">Valor (R$)</label>
+            <input type="number" id="editValue" step="0.01" min="0.01" required>
+          </div>
+          <div class="form-group" id="editCategoryGroup" style="display:none;">
+            <label for="editCategory">Categoria</label>
+            <select id="editCategory">
+              <option value="">Selecione uma categoria</option>
+              <option value="alimentacao">🍽️ Alimentação</option>
+              <option value="moradia">🏠 Moradia</option>
+              <option value="investimento">📈 Investimento</option>
+              <option value="cofre">🔒 Cofre</option>
+              <option value="educacao">📚 Educação</option>
+              <option value="streamings">📺 Streamings</option>
+              <option value="assinaturas">📝 Assinaturas</option>
+              <option value="banco">🏦 Banco</option>
+              <option value="lazer">🎮 Lazer</option>
+              <option value="locomocao">🚗 Locomoção</option>
+              <option value="vestimentas">👕 Vestimentas</option>
+              <option value="equipamentos">🖥️ Equipamentos</option>
+              <option value="emprestimo">💳 Empréstimo</option>
+              <option value="pessoal">👤 Pessoal</option>
+            </select>
+          </div>
+          <div class="form-group" id="editDateGroup" style="display:none;">
+            <label for="editDate">Data planejada</label>
+            <input type="date" id="editDate">
+          </div>
+          <div class="form-group" id="editRecurringDayGroup" style="display:none;">
+            <label for="editRecurringDay">Dia do mês (recorrente)</label>
+            <div class="recurring-day-input">
+              <input type="number" id="editRecurringDay" min="1" max="31" placeholder="1-31">
+              <span class="recurring-hint">Todo mês neste dia</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editNote">Anotação</label>
+            <textarea id="editNote" rows="3"></textarea>
+          </div>
+          <div class="edit-actions">
+            <button type="submit" class="btn-submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Salvar Alterações
+            </button>
+            <button type="button" class="btn-delete" id="btnDelete">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              Excluir
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
